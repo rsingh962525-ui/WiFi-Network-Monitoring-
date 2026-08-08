@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Devices - Wi-Fi Network Monitor{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Connected Devices</h3>
+
+<div class="panel">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr><th>Device Name</th><th>IP Address</th><th>MAC Address</th><th>Status</th><th>Last Seen</th></tr>
+      </thead>
+      <tbody>
+        {% for d in devices %}
+        <tr>
+          <td>{{ d.device_name }} {% if not d.known %}<span class="badge bg-warning text-dark ms-1">unknown</span>{% endif %}</td>
+          <td>{{ d.ip_address }}</td>
+          <td>{{ d.mac_address }}</td>
+          <td>
+            {% if d.status == 'Online' %}
+              <span class="badge bg-success">Online</span>
+            {% else %}
+              <span class="badge bg-secondary">Offline</span>
+            {% endif %}
+          </td>
+          <td class="small text-muted">{{ d.last_seen }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted py-3">No devices found. Run a scan from the Dashboard.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

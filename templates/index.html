@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Wi-Fi Network Monitor{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="mb-0">Dashboard</h3>
+  <button id="scanBtn" class="btn btn-primary btn-sm">🔄 Scan Now</button>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="stat-label">Network Status</div>
+      <div id="networkStatus" class="stat-value {{ 'text-success' if monitor_state.network_status == 'Connected' else 'text-danger' }}">
+        {{ monitor_state.network_status or info.status }} {{ '🟢' if (monitor_state.network_status or info.status) == 'Connected' else '🔴' }}
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="stat-label">Latency</div>
+      <div id="latencyValue" class="stat-value">{{ monitor_state.latency if monitor_state.latency else '--' }} ms</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="stat-label">Devices Online</div>
+      <div id="onlineCount" class="stat-value text-success">{{ online_count }} / {{ total_count }}</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="stat-label">Local IP</div>
+      <div class="stat-value">{{ info.local_ip }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="panel">
+      <div class="panel-header">Connected Devices</div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr><th>Device</th><th>IP Address</th><th>MAC Address</th><th>Status</th></tr>
+          </thead>
+          <tbody id="deviceTableBody">
+            {% for d in devices %}
+            <tr>
+              <td>{{ d.device_name }} {% if not d.known %}<span class="badge bg-warning text-dark ms-1">unknown</span>{% endif %}</td>
+              <td>{{ d.ip_address }}</td>
+              <td>{{ d.mac_address }}</td>
+              <td>
+                {% if d.status == 'Online' %}
+                  <span class="badge bg-success">Online</span>
+                {% else %}
+                  <span class="badge bg-secondary">Offline</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-muted py-3">No devices detected yet. Click "Scan Now".</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="p-2 text-end">
+        <a href="/devices" class="small">View all devices →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="panel mb-3">
+      <div class="panel-header">⚠ Recent Alerts ({{ alerts|length }})</div>
+      <ul class="list-group list-group-flush" id="alertList">
+        {% for a in alerts %}
+        <li class="list-group-item">
+          <div class="fw-semibold small">{{ a.alert_type }}</div>
+          <div class="small text-muted">{{ a.message }}</div>
+          <div class="small text-muted">{{ a.timestamp }}</div>
+        </li>
+        {% else %}
+        <li class="list-group-item text-muted small">No alerts yet 🎉</li>
+        {% endfor %}
+      </ul>
+      <div class="p-2 text-end">
+        <a href="/alerts" class="small">View all alerts →</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">Network Latency (live)</div>
+      <div class="p-3">
+        <canvas id="latencyChart" height="140"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>initDashboard();</script>
+{% endblock %}

@@ -1,0 +1,59 @@
+:root {
+  --brand: #2563eb;
+  --brand-dark: #1e3a8a;
+  --bg: #f4f6fb;
+}
+
+body {
+  background-color: var(--bg);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.app-navbar {
+  background: linear-gradient(90deg, var(--brand-dark), var(--brand));
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  height: 100%;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.panel {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+
+.panel-header {
+  font-weight: 600;
+  padding: 14px 18px;
+  border-bottom: 1px solid #eef0f4;
+  background: #fafbfd;
+}
+
+.table thead {
+  background: #f8fafc;
+}
+
+.list-group-item {
+  border-left: none;
+  border-right: none;
+}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}History - Wi-Fi Network Monitor{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Monitoring History</h3>
+
+<div class="panel mb-4">
+  <div class="panel-header">Latency Over Time</div>
+  <div class="p-3">
+    <canvas id="historyChart" height="120"></canvas>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr><th>Timestamp</th><th>Network Status</th><th>Latency (ms)</th></tr>
+      </thead>
+      <tbody>
+        {% for h in history|reverse %}
+        <tr>
+          <td class="small text-muted">{{ h.timestamp }}</td>
+          <td>
+            {% if h.network_status == 'Connected' %}
+              <span class="badge bg-success">Connected</span>
+            {% else %}
+              <span class="badge bg-danger">Disconnected</span>
+            {% endif %}
+          </td>
+          <td>{{ h.latency }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="text-center text-muted py-3">No history yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const historyData = {{ history|tojson }};
+  renderHistoryChart(historyData);
+</script>
+{% endblock %}

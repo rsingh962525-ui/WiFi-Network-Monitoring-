@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Alerts - Wi-Fi Network Monitor{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">⚠ Alerts</h3>
+
+<div class="panel">
+  <ul class="list-group list-group-flush">
+    {% for a in alerts %}
+    <li class="list-group-item d-flex justify-content-between align-items-start">
+      <div>
+        <div class="fw-semibold">
+          {% if 'Unknown' in a.alert_type %}🔴{% elif 'Disconnected' in a.alert_type %}🔴{% elif 'Latency' in a.alert_type %}🟠{% else %}🟢{% endif %}
+          {{ a.alert_type }}
+        </div>
+        <div class="small text-muted">{{ a.message }}</div>
+        <div class="small text-muted">IP: {{ a.ip_address }}</div>
+      </div>
+      <span class="small text-muted">{{ a.timestamp }}</span>
+    </li>
+    {% else %}
+    <li class="list-group-item text-muted">No alerts recorded yet 🎉</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
